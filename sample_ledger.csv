@@ -1,0 +1,12 @@
+id,date,amount,text,ref
+L1,2026-09-02,-87.50,Slack Technologies,
+L2,2026-09-03,-45.00,Linear Orbit,
+L3,2026-09-03,-45.00,Figma,
+L4,2026-09-05,-1200.00,Acme Robotics refund,1042
+L5,2026-09-08,49.00,Card sale Globex,stripe
+L6,2026-09-08,199.00,Card sale Initech,stripe
+L7,2026-09-09,399.00,Card sale Hooli,stripe
+L8,2026-09-17,-99.00,Notion Labs,
+L9,2026-09-17,-99.00,Notion Labs,
+L10,2026-09-20,-1386.40,Gusto Payroll,
+L11,2026-09-25,-310.00,Staples,

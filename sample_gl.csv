@@ -1,0 +1,20 @@
+Synthetic general ledger export,,,,,
+Account: 1000 Operating cash,,,,,
+Entry ID,Date,Ref,Name,Debit,Credit
+G101,08/24/2026,1038,Vandelay Imports refund,,640.00
+G102,08/28/2026,1039,Bluth Homes refund,,"1,150.00"
+G103,09/01/2026,,Regus Suites,,"3,200.00"
+G104,09/02/2026,,Zoom Video,,149.90
+G105,09/03/2026,,Airtable,,60.00
+G106,09/03/2026,,Atlassian Cloud,,60.00
+G107,09/05/2026,stripe,Card sale Pied Piper,490.00,
+G108,09/05/2026,stripe,Card sale Dunder Paper,"1,250.00",
+G109,09/06/2026,stripe,Card sale Oscorp Labs,99.00,
+G110,09/08/2026,,Invoice Tyrell Systems,"12,000.00",
+G111,09/12/2026,,Canva,,12.99
+G112,09/12/2026,,Canva,,12.99
+G113,09/15/2026,,ADP Workforce,,"8,416.20"
+G114,09/18/2026,,Invoice Sterling Draper,"4,800.00",
+G115,09/19/2026,,Invoice Sterling Draper,"4,800.00",
+G116,09/26/2026,1040,Office Depot,,318.44
+G117,09/29/2026,,Invoice Bluth Homes,"2,300.00",
