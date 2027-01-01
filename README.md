@@ -1,8 +1,12 @@
 # ledgermatch
 
+[![tests](https://github.com/jaydonchua8/ledgermatch/actions/workflows/tests.yml/badge.svg)](https://github.com/jaydonchua8/ledgermatch/actions/workflows/tests.yml)
+
 Bank reconciliation in plain Python: read a bank statement and a ledger export, match what can be justified, and hand a reviewer a workpaper that ties out, with one packet per exception.
 
-This is an independent prototype that I wrote on my own. All data in this repository is synthetic. It is not affiliated with, reviewed by, or built with any input from Rational or any other company.
+**Result:** on 200 held-out synthetic months (54,776 bank lines) it made 17 wrong matches. Matching by amount and nearest date made 5,563.
+
+This is an independent prototype that I wrote on my own. All data in this repository is synthetic. [docs/background.md](docs/background.md) lists what I read before building it.
 
 ## The problem
 
@@ -12,17 +16,6 @@ A bank reconciliation is done when two numbers agree: the bank balance adjusted 
 2. It only read its own CSV layout.
 3. A card processor deposit had to equal the sum of the sales exactly. Real payouts arrive net of fees, so that rule matched none of them on my held-out data.
 4. Its thresholds and its benchmark came from the same generator.
-
-## Why this matters to Rational
-
-I built this after reading what Rational publishes about its own product. These are the points I relied on, each from a page I read:
-
-- Their reconciliation workflow map lists the steps as record comparison, exception explanation, sign-off routing, materiality rules, human sign-off and audit trail, with bank records and ledger records as inputs (https://rational.to/ai-accounting-workflow-maps.html).
-- Their product page says the agents prepare matches and schedules for reconciliations and month-end close and "bring exceptions back for review" (https://rational.to/product.html).
-- Their integrations page says work comes in through "inboxes, documents, exports, and available APIs" and that posting stays behind a human gate (https://rational.to/ai-accounting-integrations.html).
-- Their post on controls says an audit trail should keep, at minimum, "source document references, extracted facts, rule basis, suggested action, reviewer, approval state, and timestamps" (https://rational.to/blog/ai-accounting-controls-audit-trails.html).
-
-So the upgrade is aimed at those four things: exports as input, an explanation and an owner for every exception, a size rule for who signs, and an audit record with exactly those seven fields. I do not know how Rational implements any of this, and nothing here is a claim about their system.
 
 ## What it does
 
@@ -190,5 +183,5 @@ What I take from the held-out run:
 - No rule for one ledger entry paid by several bank lines (partial payments), no multi-currency, one account at a time.
 - The 14 wrong matches described above would need a signal from outside the two files, such as last month's reconciliation.
 - Drafted entries use a small table of memo keywords for the account. Anything else is sent to a person to code.
-- The size rule for routing is a single threshold. Rational's posts mention gates by vendor, entity, account and confidence as well, and I have not modelled those.
+- The size rule for routing is a single threshold. Real policies also gate by vendor, entity, account and confidence, and I have not modelled those.
 - There is no interface. The role I am interested in includes the screens accountants use, and this project is only the backend half.
